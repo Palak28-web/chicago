@@ -1,0 +1,115 @@
+{% extends "menu.html" %}
+
+{% block title %}MySQL{% endblock %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySQL Inserts & Tables</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/mysql.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <h2>MySQL Insertions & Tables</h2>
+
+        <p>Summary of rows inserted into each table after the latest operation:</p>
+
+        <table class="insert-summary">
+            <thead>
+                <tr>
+                    <th>Table Name</th>
+                    <th>Rows Inserted</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>chicago_crime_datasets</td>
+                    <td>{{ rows_inserted6 }}</td>
+                </tr>
+                <tr>
+                    <td>chicago_district_ps_info</td>
+                    <td>{{ rows_inserted2 }}</td>
+                </tr>
+                <tr>
+                    <td>chicago_ward_offices</td>
+                    <td>{{ rows_inserted4 }}</td>
+                </tr>
+                <tr>
+                    <td>chicago_police_beat_info</td>
+                    <td>{{ rows_inserted3 }}</td>
+                </tr>
+                <tr>
+                    <td>chicago_city_community</td>
+                    <td>{{ rows_inserted1 }}</td>
+                </tr>
+                <tr>
+                    <td>iucr_codes</td>
+                    <td>{{ rows_inserted5 }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h3>Yearly Crimes Table in MySQL</h3>
+        <div class="row">
+            <div class="col table-wrapper">
+                {{ df_yearly | safe }} (vw_crime_yearly view)
+            </div>
+
+            <div class="col">
+                <img src="{{ url_for('static', filename='images/yearly_crimes.png') }}" alt="Yearly Crimes Table"
+                    class="table-image">
+            </div>
+        </div>
+
+        <h3>Crimes by Category Table in MySQL</h3>
+        <div class="row">
+            <div class="col table-wrapper">
+                {{ df_category | safe }} (vw_crime_category view)
+            </div>
+
+            <div class="col">
+                <img src="{{ url_for('static', filename='images/top_crime_categories.png') }}"
+                    alt="Top Crime Categories" class="table-image">
+            </div>
+        </div>
+
+
+        <h3>Arrests per year</h3>
+        <div class="row">
+            <div class="col table-wrapper">
+                {{ arrest_per_year | safe }}
+            </div>
+
+            <div class="col">
+                <img src="{{ url_for('static', filename='images/plot_arrest_rate_per_year.png') }}"
+                    alt="Arrest rate" class="table-image">
+            </div>
+        </div>
+
+        <h3>Crimes per community</h3>
+        <div class="row">
+            <div class="col table-wrapper">
+                {{ crimes_per_community | safe }}
+            </div>
+
+            <div class="col">
+                <img src="{{ url_for('static', filename='images/top_communities_by_crime.png') }}"
+                    alt="Arrest rate" class="table-image">
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>
+
+{% endblock %}

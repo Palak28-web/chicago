@@ -1,0 +1,133 @@
+{% extends "menu.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chicago Crime Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/dashboard.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Chicago Crime Analytics Dashboard</h1>
+
+        <!-- KPI SUMMARY -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-title">Crime Records Inserted</div>
+                <div class="kpi-value">{{ rows_inserted6 }}</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-title">District Police Stations</div>
+                <div class="kpi-value">{{ rows_inserted2 }}</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-title">Ward Offices</div>
+                <div class="kpi-value">{{ rows_inserted4 }}</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-title">Police Beat Records</div>
+                <div class="kpi-value">{{ rows_inserted3 }}</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-title">City Communities</div>
+                <div class="kpi-value">{{ rows_inserted1 }}</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-title">IUCR Codes</div>
+                <div class="kpi-value">{{ rows_inserted5 }}</div>
+            </div>
+        </div>
+
+        <h3>📋 Insights from Visual Analysis</h3>
+
+        <div class="stats">
+            <div class="stats-card">
+                <h4>Number of unique Crimes</h4>
+                <p>{{ unique_crimes }}</p>
+            </div>
+
+            <div class="stats-card">
+                <h4>Peak Crime Year</h4>
+                <p>2016</p>
+            </div>
+
+            <div class="stats-card">
+                <h4>Community with Most Crimes</h4>
+                <p>Austin</p>
+            </div>
+
+            <div class="stats-card">
+                <h4>Most Frequent Crime Type</h4>
+                <p>Theft</p>
+            </div>
+
+            <div class="stats-card">
+                <h4>📊 Average Arrest Rate</h4>
+                <p>25.16%</p>
+            </div>
+
+            <div class="stats-card">
+                <h4>Day with most number of arrests</h4>
+                <p>Wednesdays</p>
+            </div>
+
+            <div class="stats-card">
+                <h4>Month with Most Crimes</h4>
+                <p>May</p>
+            </div>
+
+            <div class="stats-card">
+                <h4>Date Outliers Detected</h4>
+                <p>Yes</p>
+            </div>
+
+            <div class="stats-card">
+                <h4>Crime Distribution</h4>
+                <p>Uneven Across Communities</p>
+            </div>
+        </div>
+
+
+        <!-- VISUAL SECTIONS -->
+        <div class="section">
+            <h3>Dashboard Visualizations</h3>
+            <div class="image-row">
+                <img src="../static/images/yearly_crimes.png" alt="Yearly Crimes">
+                <img src="../static/images/top_crime_categories.png" alt="Crime Categories">
+                <img src="../static/images/top_communities_by_crime.png" alt="Top Communities">
+            </div>
+            <p>Crime incidents were relatively low and stable from 2011 to 2015, with only minor fluctuations each year.
+                However, there was a sharp spike in 2016, which recorded a significantly higher number of crimes
+                compared to
+                all previous years. Austin records the highest number of crimes among all communities, followed by Near
+                North Side and Humboldt
+                Park. Theft and Battery are the most prevalent crime types, contributing the highest number of incidents
+                by a clear
+                margin. Arrest rates remain fairly consistent at around 20-26% for most years, with 2016 showing the
+                highest rate
+                at 30% alongside the largest crime volume.</p>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+{% endblock %}

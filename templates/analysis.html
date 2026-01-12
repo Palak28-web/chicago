@@ -1,0 +1,129 @@
+{% extends "menu.html" %}
+
+{% block title %}Chicago Crime Ananlysis{% endblock %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Chicago Crime Analysis</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/analysis.css') }}">
+
+</head>
+
+<body>
+    <div class="container">
+
+        <h2>Chicago Crime Analysis & Visualizations</h2>
+
+        <h3>Crimes per Year</h3>
+        <p>Crime incidents were relatively low and stable from 2011 to 2015, with only minor fluctuations each year.
+            However, there was a sharp spike in 2016, which recorded a significantly higher number of crimes compared to
+            all previous years.</p>
+
+        <div class="row">
+            <div class="col table-wrapper">
+                {{ yearly_crimes | safe }}
+            </div>
+
+            <div class="col">
+                <img src="../static/images/crimes_per_year.png" alt="Crimes per Year">
+            </div>
+        </div>
+
+
+        <hr>
+
+        <h3>Top 10 Crime Categories</h3>
+
+        <p>Theft and Battery are the most prevalent crime types, contributing the highest number of incidents by a clear
+            margin.</p>
+
+        <div class="row">
+            <div class="col table-wrapper">
+                {{ top_10_crime | safe }}
+            </div>
+
+            <div class="col">
+                <img src="../static/images/top_10_crime_types.png" alt="Top Crime Types">
+            </div>
+        </div>
+
+
+
+        <hr>
+
+        <h3>Top 10 Communities with Highest Crimes</h3>
+
+        <p>Austin records the highest number of crimes among all communities, followed by Near North Side and Humboldt
+            Park. Overall, crime is unevenly distributed across communities, with a small set of areas accounting for a
+            disproportionately higher number of incidents.</p>
+
+        <div class="row">
+            <div class="col table-wrapper">
+                {{ community_html | safe }}
+            </div>
+
+            <div class="col">
+                <img src="../static/images/top_communities_by_crime.png" alt="Top Communities">
+            </div>
+        </div>
+
+
+        <hr>
+        <h3>Crime Frequency Heatmap (Month vs Day of Week)</h3>
+
+        <p>Crime activity peaks sharply in May, especially on Tuesdays and Wednesdays, indicating a strong mid-week
+            concentration during this month. In contrast, other months show relatively low and evenly spread crime
+            counts across days of the week.</p>
+
+        <div class="row">
+            <div class="col table-wrapper">
+                {{ pivot_table | safe }}
+            </div>
+
+            <div class="col">
+                <img src="../static/images/crime_heatmap_month_day.png" alt="Crime Heatmap">
+            </div>
+        </div>
+
+
+        <hr>
+
+        <div>
+            <h3>Arrest Rate Per Year</h3>
+
+            <p>Arrest rates remain fairly consistent at around 20-26% for most years, with 2016 showing the highest rate
+                at 25.75% alongside the largest crime volume. 2011 and 2014 stand out with notably lower arrest rates,
+                likely due to much smaller crime counts.</p>
+
+            <div class="row">
+                <div class="col table-wrapper">
+                    {{ stats_html | safe }}
+                </div>
+
+                <div class="col">
+                    <img src="../static/images/plot_arrest_rate_per_year.png" alt="Arrest Rate Per Year">
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="stat-box">
+            <h3>📊 Average Percentage of Arrests:
+                <span class="highlight">{{ percentage_arrest }}%</span>
+            </h3>
+            <p>On average, about 25% of reported crimes result in an arrest, indicating a relatively stable arrest rate
+                across the dataset with roughly one in four incidents leading to enforcement action.</p>
+        </div>
+    </div>
+</body>
+
+</html>
+
+{% endblock %}

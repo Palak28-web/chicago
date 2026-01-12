@@ -1,0 +1,103 @@
+{% extends "menu.html" %}
+
+{% block title %}Ingestion Pipeline{% endblock %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Chicago Crime Dataset</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/ingest.css') }}">
+    <script src="{{ url_for('static', filename='javascript/ingest.js') }}"></script>
+    
+</head>
+
+<body>
+    <div class="container">
+        <h2>Chicago Crime Dataset</h2>
+
+        <h3 class="h3heading">
+            No of columns in the Chicago Crime Dataset before cleaning: {{ number_of_columns_before }} | No. of rows: {{ number_of_rows_before }}
+        </h3>
+        <h3 class="h3heading">
+            No of columns in the Chicago Crime Dataset after cleaning: {{ number_of_columns_after }} | No. of rows: {{ number_of_rows_after }}
+        </h3>
+
+        <hr>
+
+        <!-- <h3>Schema of the chicago_crime_dataset table(Columns)</h3>
+        <ul>
+            {% for col in schema %}
+            <li>{{ col }}</li>
+            {% endfor %}
+        </ul> -->
+
+        <hr>
+
+        <h3>Schema and Data Types of all the rows of the chicago_crime_dataset table</h3>
+        <table>
+            <tr>
+                <th>Column</th>
+                <th>Data Type</th>
+            </tr>
+            {% for col, dtype in dtypes.items() %}
+            <tr>
+                <td>{{ col }}</td>
+                <td>{{ dtype }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <hr>
+
+        <h3>Chicago Crime Dataset Table</h3>
+
+        <div style="text-align:center; margin-top:15px;">
+            <button id="toggleCrimeDataBtn" onclick="toggleTable('crime-data-table')">
+                Show more data
+            </button>
+        </div>
+
+        <div id="crime-data-table">
+            {{ data_html | safe }}
+        </div>
+
+        <script>
+            initTable("crime-data-table", "toggleCrimeDataBtn", 5);
+        </script>
+
+        <h3>Inserting the csv data into the MySQL database</h3>
+        <p>chicago_crime_db database was created and a table named chicago_crime_datasets was created inside it and the data was fed to the table using mysql.connector</p>
+        <div class="success">
+            ✅ {{ rows_inserted }} rows inserted into MySQL successfully!
+        </div>
+
+        
+
+        <hr>
+
+        <h3>Date Outliers</h3>
+        <p>Number of date Outliers: {{date_outlier_len}}</p>
+
+        <div style="text-align:center; margin-top:15px;">
+            <button id="toggleDateOutliersBtn" onclick="toggleTable('date-outliers-table')">
+                Show more data
+            </button>
+        </div>
+
+        <div id="date-outliers-table">
+            {{ date_outliers_html | safe }}
+        </div>
+
+        <script>
+            initTable("date-outliers-table", "toggleDateOutliersBtn", 5);
+        </script>
+
+    </div>
+</body>
+
+</html>
+
+{% endblock %}

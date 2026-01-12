@@ -1,0 +1,357 @@
+# ---------------------
+# Requirements
+Installing
+1. flask
+2. mysql-connector-python
+3. numpy
+4. pandas
+5. matplotlib
+6. werkzeug
+7. seaborn
+8. python-dotenv
+
+# --------------------
+# Important SQL Queries used
+
+
+CREATE TABLE chicago_crime_datasets (
+    id INT,
+    case_number VARCHAR(255) NOT NULL,
+    crime_date DATE,
+    block VARCHAR(255),
+    iucr_code VARCHAR(10),
+    location_desc VARCHAR(255),
+    arrest TINYINT(1),
+    domestic TINYINT(1),
+    beat_num INT,
+    district_code INT,
+    ward_no INT,
+    community_code INT,
+    fbi_code VARCHAR(10),
+    x_coordinate DOUBLE,
+    y_coordinate DOUBLE,
+    year INT,
+    date_of_update DATE,
+    latitude DOUBLE,
+    longitude DOUBLE,
+    location VARCHAR(255),
+    month INT,
+    dayOfWeek VARCHAR(20),
+
+    PRIMARY KEY (case_number)
+);
+
+
+CREATE TABLE IF NOT EXISTS chicago_district_ps_info(
+    district_code INT PRIMARY KEY,
+    district_name VARCHAR(100),
+    address VARCHAR(200),
+    city VARCHAR(100),
+    state VARCHAR(100),
+    zip INT,
+    website varchar(200),
+    phone VARCHAR(100),
+    fax VARCHAR(100),
+    tty VARCHAR(100),
+    x_coordinate INT,
+    y_coordinate INT,
+    latitude DOUBLE,         
+    longitude DOUBLE,
+    location VARCHAR(200)
+    );
+    
+
+CREATE TABLE chicago_police_beat_info (
+    district INT,
+    sector INT,
+    beat INT,     
+    beat_num INT PRIMARY KEY
+    );
+
+    
+CREATE TABLE chicago_city_community(
+    community_code INT PRIMARY KEY,
+    communitY_name VARCHAR(100),
+    population varchar(10),
+    area_sqmile DOUBLE, 
+    area_sqkm DOUBLE,
+    density_per_sqmi VARCHAR(10),
+    density_per_sqkm VARCHAR(10) 
+    );
+
+
+CREATE TABLE IF NOT EXISTS chicago_ward_offices (
+    ward INT PRIMARY KEY,
+    alderman VARCHAR(100),
+    address VARCHAR(100),
+    city VARCHAR(30),
+    state VARCHAR(50),
+    zipcode INT,
+    ward_phone VARCHAR(30),
+    ward_fax VARCHAR(30),
+    email VARCHAR(30),
+    website VARCHAR(1000),
+    location_zip VARCHAR(50),
+    location_city VARCHAR(50),
+    location VARCHAR(50),
+    location_address VARCHAR(50),
+    location_state VARCHAR(50),
+    city_hall_address VARCHAR(100),
+    city_hall_city VARCHAR(100),
+    city_hall_state VARCHAR(100),
+    city_hall_zipcode VARCHAR(100),
+    city_hall_phone VARCHAR(100));
+
+CREATE TABLE iucr_codes(  
+    iucr INT PRIMARY KEY,    
+    primary_type VARCHAR(255),
+    description VARCHAR(255), 
+    index_code VARCHAR(1) 
+    );
+
+
+
+1st query 
+mysql> SELECT
+    ->     year,
+    ->     COUNT(*) AS total_crimes
+    -> FROM chicago_crime_datasets
+    -> GROUP BY year
+    -> ORDER BY year;
++------+--------------+
+| year | total_crimes |
++------+--------------+
+| 2011 |            2 |
+| 2012 |           40 |
+| 2013 |           34 |
+| 2014 |            9 |
+| 2015 |           12 |
+| 2016 |          400 |
++------+--------------+
+6 rows in set (0.00 sec)
+
+
+2nd querymysql> SELECT
+    ->     i.primary_type,
+    ->     COUNT(*) AS crime_count,
+    ->     ROUND(
+    ->         COUNT(*) * 100.0 / (SELECT COUNT(*) FROM chicago_crime_datasets),
+    ->         2
+    ->     ) AS percentage
+    -> FROM chicago_crime_datasets c
+    -> JOIN iucr_codes i
+    ->     ON c.iucr_code = i.iucr
+    -> GROUP BY i.primary_type
+    -> ORDER BY crime_count DESC
+    -> LIMIT 5;
++--------------------+-------------+------------+
+| primary_type       | crime_count | percentage |
++--------------------+-------------+------------+
+| THEFT              |         105 |      21.13 |
+| BATTERY            |          85 |      17.10 |
+| CRIMINAL DAMAGE    |          48 |       9.66 |
+| OTHER OFFENSE      |          39 |       7.85 |
+| DECEPTIVE PRACTICE |          38 |       7.65 |
++--------------------+-------------+------------+
+5 rows in set (0.04 sec)
+
+
+3rd querymysql> SELECT
+    ->     year,
+    ->     COUNT(*) AS arrest_count
+    -> FROM chicago_crime_datasets
+    -> WHERE arrest = 1
+    -> GROUP BY year
+    -> ORDER BY year;
++------+--------------+
+| year | arrest_count |
++------+--------------+
+| 2012 |           10 |
+| 2013 |            7 |
+| 2014 |            1 |
+| 2015 |            3 |
+| 2016 |          103 |
++------+--------------+
+5 rows in set (0.00 sec)
+
+
+
+
+
+4th wuery 
+mysql> CREATE OR REPLACE VIEW vw_crime_yearly AS
+    -> SELECT
+    ->     year,
+    ->     COUNT(*) AS total_crimes
+    -> FROM chicago_crime_datasets
+    -> WHERE year IS NOT NULL
+    -> GROUP BY year
+    -> ORDER BY year;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT * FROM vw_crime_yearly
+    -> ;
++------+--------------+
+| year | total_crimes |
++------+--------------+
+| 2011 |            2 |
+| 2012 |           40 |
+| 2013 |           34 |
+| 2014 |            9 |
+| 2015 |           12 |
+| 2016 |          400 |
++------+--------------+
+6 rows in set (0.00 sec)
+
+
+5th query 
+
+mysql> CREATE OR REPLACE VIEW vw_crime_by_category AS
+    -> SELECT
+    ->     i.primary_type AS crime_category,
+    ->     COUNT(*) AS total_crimes,
+    ->     ROUND(
+    ->         COUNT(*) * 100.0 / (SELECT COUNT(*) FROM chicago_crime_datasets),
+    ->         2
+    ->     ) AS percentage
+    -> FROM chicago_crime_datasets c
+    -> JOIN iucr_codes i
+    ->     ON c.iucr_code = i.iucr
+    -> WHERE i.primary_type IS NOT NULL
+    -> GROUP BY i.primary_type
+    -> ORDER BY total_crimes DESC;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT * FROM vw_crime_by_category
+    -> ;
++----------------------------------+--------------+------------+
+| crime_category                   | total_crimes | percentage |
++----------------------------------+--------------+------------+
+| THEFT                            |          105 |      21.13 |
+| BATTERY                          |           85 |      17.10 |
+| CRIMINAL DAMAGE                  |           48 |       9.66 |
+| OTHER OFFENSE                    |           39 |       7.85 |
+| DECEPTIVE PRACTICE               |           38 |       7.65 |
+| ASSAULT                          |           35 |       7.04 |
+| NARCOTICS                        |           32 |       6.44 |
+| ROBBERY                          |           30 |       6.04 |
+| CRIMINAL TRESPASS                |           17 |       3.42 |
+| MOTOR VEHICLE THEFT              |           16 |       3.22 |
+| BURGLARY                         |           14 |       2.82 |
+| WEAPONS VIOLATION                |            8 |       1.61 |
+| OFFENSE INVOLVING CHILDREN       |            5 |       1.01 |
+| PUBLIC PEACE VIOLATION           |            5 |       1.01 |
+| CRIMINAL SEXUAL ASSAULT          |            4 |       0.80 |
+| HOMICIDE                         |            3 |       0.60 |
+| SEX OFFENSE                      |            3 |       0.60 |
+| PROSTITUTION                     |            3 |       0.60 |
+| INTERFERENCE WITH PUBLIC OFFICER |            2 |       0.40 |
+| KIDNAPPING                       |            2 |       0.40 |
+| STALKING                         |            1 |       0.20 |
+| GAMBLING                         |            1 |       0.20 |
+| OBSCENITY                        |            1 |       0.20 |
++----------------------------------+--------------+------------+
+23 rows in set (0.01 sec)
+
+Joining the table chicago_crime_datasets and iucr codes and putting this into the view.
+
+CREATE VIEW vw_crime_plus_iucr AS
+SELECT 
+    c.*,
+    i.primary_type,
+    i.description,
+    i.index_code
+FROM chicago_crime_datasets c
+JOIN iucr_codes i
+    ON i.iucr = c.iucr_code;
+
+
+Yearly crime count 
+SELECT
+    year,
+    COUNT(*) AS total_crimes
+FROM chicago_crime_datasets
+WHERE year IS NOT NULL
+GROUP BY year
+ORDER BY year;
+
+
+Arrest count per year
+SELECT
+    year,
+    COUNT(*) AS arrest_count
+FROM chicago_crime_datasets
+WHERE arrest = 1
+GROUP BY year
+ORDER BY year;
+
+
+Arrest rate per year (percentage)
+SELECT
+    year,
+    COUNT(*) AS total_crimes,
+    SUM(arrest) AS total_arrests,
+    ROUND(SUM(arrest) * 100.0 / COUNT(*), 2) AS arrest_rate_percent
+FROM chicago_crime_datasets
+WHERE year IS NOT NULL
+GROUP BY year
+ORDER BY year;
+
+
+Crimes per community
+SELECT
+    community_code,
+    COUNT(*) AS total_crimes
+FROM chicago_crime_datasets
+WHERE community_code IS NOT NULL
+GROUP BY community_code
+ORDER BY total_crimes DESC;
+
+Join with IUCR to get crime categories (most important)
+SELECT
+    i.primary_type,
+    COUNT(*) AS crime_count
+FROM chicago_crime_datasets c
+JOIN iucr_codes i
+    ON i.iucr = c.iucr_code
+GROUP BY i.primary_type
+ORDER BY crime_count DESC;
+
+
+Top 5 crime categories with percentage
+SELECT
+    i.primary_type,
+    COUNT(*) AS crime_count,
+    ROUND(
+        COUNT(*) * 100.0 /
+        (SELECT COUNT(*) FROM chicago_crime_datasets),
+        2
+    ) AS percentage
+FROM chicago_crime_datasets c
+JOIN iucr_codes i
+    ON i.iucr = c.iucr_code
+GROUP BY i.primary_type
+ORDER BY crime_count DESC
+LIMIT 5;
+
+
+total number of unique Crimes
+SELECT 
+    COUNT(DISTINCT ic.primary_type) AS total_unique_crimes
+FROM chicago_crime_datasets cd
+JOIN iucr_codes ic
+    ON ic.iucr = cd.iucr_code;
+
+
+
+joining the community and the crimes table 
+SELECT
+    cc.community_code,
+    cc.community_name,   
+    COUNT(*) AS total_crimes
+    FROM chicago_crime_datasets cd
+    JOIN chicago_city_community cc
+    ON cd.community_code = cc.community_code
+    GROUP BY cc.community_code, cc.community_name
+    ORDER BY total_crimes DESC
+    LIMIT 10;

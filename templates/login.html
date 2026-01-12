@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ mode|capitalize }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/login.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>{{ "Login" if mode == "login" else "Register" }}</h2>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Username</label>
+            <input type="text" minlength="3" maxlength="30" name="username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required
+                pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                title="Password must be at least 8 characters long and include one uppercase letter, one lowercase letter, one number, and one special character.">
+
+            {% if mode == "register" %}
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password" required
+                pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                title="Password must be at least 8 characters long and include one uppercase letter, one lowercase letter, one number, and one special character.">
+            {% endif %}
+
+            <button type="submit" class="primary">
+                {{ "Login" if mode == "login" else "Create Account" }}
+            </button>
+        </form>
+
+        <div class="switch">
+            {% if mode == "login" %}
+            <a href="/auth?mode=register">Register</a>
+            {% else %}
+            <a href="/auth?mode=login">Back to Login</a>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+
+</html>

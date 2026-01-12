@@ -1,0 +1,92 @@
+{% extends "menu.html" %}
+
+{% block title %}Patterns{% endblock %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Patterns & Insights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/patterns.css') }}">
+    <script src="{{ url_for('static', filename='javascript/patterns.js') }}"></script>
+</head>
+
+<body>
+    <div class="container">
+
+        <h2>Crime Patterns & Statistical Insights</h2>
+
+        <h3>Mean Crimes per Community (Per Year)</h3>
+        <p>The analysis indicates that Chatham and Austin record the highest mean crimes per year, while several
+            communities such as Roseland, Douglas, and Washington Heights also show relatively elevated crime averages.
+            In contrast, a large number of communities exhibit low mean crime rates per year, indicating a wide
+            variation in crime distribution across different Chicago communities.</p>
+
+        <div style="text-align:center; margin-top:15px;">
+            <button id="toggleTableBtn" onclick="toggleTable()">Show more data</button>
+        </div>
+
+        <div id="table-container">
+            {{ mean_community_crimes_html | safe }}
+        </div>
+
+        <hr>
+
+        <h3>Community Crime Distribution and detecting outliers using boxplot</h3>
+
+        <div class="row">
+            <div class="col table-wrapper">
+                {{ outliers_html | safe }}
+            </div>
+
+            <div class="col">
+                <img src="../static/images/community_crime_boxplot.png" alt="Community Crime Boxplot">
+            </div>
+        </div>
+
+        <div class="info-box">
+            <strong>Upper Bound Threshold:</strong>
+            <span class="highlight">{{ upper_bound }}</span> & 
+            <strong>Lower Bound Threshold:</strong>
+            <span class="highlight">{{ lower_bound }}</span>
+        </div>
+
+        <p>Any community with total_crimes > 18 is considered an outlier</p>
+        <p>Austin is identified as statistical outliers, recording crime
+            counts above the citywide upper threshold of 18 incidents.</p>
+
+        <hr>
+
+        <h3>Correaltion matrix and correlation heatmap visualization</h3>
+
+        <div class="row">
+            <div class="col table-wrapper">
+                {{ corr_html | safe }}
+            </div>
+
+            <div class="col">
+                <img src="../static/images/numeric_feature_correlation_heatmap.png" alt="Correlation Heatmap">
+            </div>
+        </div>
+        <p>High Positive coorelation between the x-coordinate and longitude and y-coordinate and latitude which is good
+            and shows the consistency in the data. Also the beat_num is also having a strong positive relation ship with
+            the district code which is also expected and shows the consistency in the dataset. <br/>
+            Strong negative correlation is observed between the community code and the latitude which demonstarted that
+            the higher community code regions lies toward the south. this is just the geographical ordering design and
+            not a causation.<br/>
+            Time variables (year, month) have weak influence on arrests and crime type.<br/>
+            Arrest and domestic indicators are largely independent of each other.
+        </p>
+
+
+
+    </div>
+</body>
+
+</html>
+
+{% endblock %}

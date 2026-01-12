@@ -1,0 +1,117 @@
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background-color: #000000;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    background-color: #0f172a;
+    color: #e5e7eb;
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 1000px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    text-align: center;
+    color: #38bdf8;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #facc15;
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+.stat-box {
+    background-color: #1e293b;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #bbf7d0;
+    font-weight: 500;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    margin: 20px auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #64748b, transparent);
+    margin: 25px 0;
+}
+
+.highlight {
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        margin: 10px;
+        padding: 20px;
+    }
+
+    h3 {
+        font-size: 16px;
+    }
+}
+
+.insert-summary {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.insert-summary th,
+.insert-summary td {
+    border: 1px solid #ccc;
+    padding: 10px 15px;
+    text-align: center;
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-top: 15px;
+}
+
+.col {
+    flex: 1;
+}
+/* Make tables scrollable if wide */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.insert-summary th {
+    background-color: #252525;
+}
+
+.insert-summary tbody tr:nth-child(even) {
+    background-color: #414040;
+}
+
+.table-image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px auto;
+    border: 1px solid #ddd;
+    padding: 5px;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Chicago Crime Project{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/menu.css') }}">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="/menu" class="brand">
+            <!-- <h3>Chicago Crime</h3> -->
+            <img src="https://img.icons8.com/?size=100&id=6uJdcB0tVRwZ&format=png&color=000000" alt="Logo">
+        </a>
+        <img class = 'logo' src="https://img.icons8.com/?size=100&id=iVrz5ZcGkCxy&format=png&color=000000" alt="">
+        <form action="/logout" method="POST">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+
+    <!-- Page Content -->
+    <div>
+        {% block content %}
+        {% if show_cards %}
+        <div class="menu-cards">
+            <a href="/ingest">
+                <div class="card">
+                    <img src="https://img.icons8.com/ios-filled/100/data-configuration.png" alt="Ingest">
+                    <h4>Data Ingestion & Cleaning</h4>
+                    <p>Build pipelines to read, clean, and insert crime data into MySQL.</p>
+                </div>
+            </a>
+            <a href="/analysis">
+                <div class="card">
+                    <img src="https://img.icons8.com/ios-filled/100/combo-chart.png" alt="Analysis">
+                    <h4>Exploratory Analysis</h4>
+                    <p>Analyze trends and patterns using Pandas, NumPy, and Matplotlib.</p>
+                </div>
+            </a>
+            <a href="/patterns">
+                <div class="card">
+                    <img src="https://img.icons8.com/ios-filled/100/statistics.png" alt="Patterns">
+                    <h4>Pattern Detection</h4>
+                    <p>Use numerical and visual analysis to derive deeper insights.</p>
+                </div>
+            </a>
+            <a href="/insert">
+                <div class="card">
+                    <img src="https://img.icons8.com/ios-filled/100/database.png" alt="MySQL">
+                    <h4>MySQL Reporting</h4>
+                    <p>Store, query, and present analytical results from MySQL.</p>
+                </div>
+            </a>
+            <a href="/dashboard">
+                <div class="card">
+                    <img src="https://img.icons8.com/ios-filled/100/dashboard.png" alt="Dashboard">
+                    <h4>Dashboard</h4>
+                    <p>Summary and visualization of the Chicago Crime Dataset.</p>
+                </div>
+            </a>
+        </div>
+        {% endif %}
+        {% endblock %}
+    </div>
+</body>
+
+</html>
