@@ -3,7 +3,7 @@
 DB_CONFIG = {
     "host": "localhost",
     "user": "root",
-    "password": "Akki@1823",
+    "password": "1823",
     "database": "chicago_crime_db"
 }
 
